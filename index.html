@@ -14,10 +14,15 @@ tailwind.config = {
     extend: {
       fontFamily: { sans: ['Pretendard', '-apple-system', 'Apple SD Gothic Neo', 'Malgun Gothic', 'sans-serif'] },
       colors: {
-        ink:   { 900: '#1A1A18', 700: '#4A4A45', 500: '#6F6F68' },
-        mist:  '#F5F5F2',
-        raised:'#EDEDE8',
-        brand: { DEFAULT: '#117C00', dark: '#0D6300', deep: '#14231A', tint: '#EEF5EB', soft: '#B9D9B0' }
+        ink:   { 900: '#F2F2EE', 700: '#C4C4BC', 500: '#9A9A92' },
+        page:  '#0E0E0D',
+        surface:'#1C1C1A',
+        leaf:  '#6CC55C',
+        urgent:{ DEFAULT: '#C2410C', hover: '#9A3412', light: '#FB923C' },
+        restore:{ DEFAULT: '#2563EB', hover: '#1D4ED8', light: '#60A5FA' },
+        mist:  '#151514',
+        raised:'#272725',
+        brand: { DEFAULT: '#117C00', dark: '#0D6300', deep: '#14231A', tint: '#15260F', soft: '#3F7A33' }
       },
       maxWidth: { page: '1200px' }
     }
@@ -27,11 +32,11 @@ tailwind.config = {
 <style>
   :root {
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --line: rgba(26, 26, 24, 0.10);
+    --line: rgba(255, 255, 255, 0.10);
     --pos: 50%;
   }
-  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-  body { font-family: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', sans-serif; color: #1A1A18; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+  html { color-scheme: dark; background: #0E0E0D; scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { font-family: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', sans-serif; color: #F2F2EE; background: #0E0E0D; word-break: keep-all; -webkit-font-smoothing: antialiased; }
   .tnum { font-variant-numeric: tabular-nums; }
   .hair { border-color: var(--line); }
 
@@ -41,8 +46,23 @@ tailwind.config = {
   .ic-20 { width: 20px; height: 20px; }
 
   /* 섹션 머리 */
-  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #0D6300; }
-  .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #117C00; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; color: #8FD883; background: rgba(17,124,0,0.24); box-shadow: inset 0 0 0 1px rgba(108,197,92,0.28); }
+  .eyebrow.o { color: #FDBA74; background: rgba(234,88,12,0.18); box-shadow: inset 0 0 0 1px rgba(251,146,60,0.32); }
+  .eyebrow.b { color: #93C5FD; background: rgba(37,99,235,0.20); box-shadow: inset 0 0 0 1px rgba(96,165,250,0.32); }
+  .eyebrow.s { color: #7DD3FC; background: rgba(14,165,233,0.16); box-shadow: inset 0 0 0 1px rgba(125,211,252,0.28); }
+  .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .num { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; color: #fff; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .num-o { background: #C2410C; } .num-b { background: #2563EB; } .num-s { background: #0369A1; } .num-g { background: #117C00; } .num-w { background: #F2F2EE; color: #1A1A18; }
+  .pill { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+  .eyebrow.nd::before { display: none; }
+  .rtrack { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); }
+  .rtrack::before { content: ''; position: absolute; left: 10%; right: 10%; top: 17px; height: 2px; background: linear-gradient(90deg, rgba(251,146,60,0.22), #FB923C); }
+  .rtrack li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: #C4C4BC; text-align: center; }
+  .rdot { width: 36px; height: 36px; border-radius: 50%; background: #1C1C1A; border: 2px solid #FB923C; color: #FDBA74; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+  .rtrack li:last-child { color: #FDBA74; }
+  .rtrack li:last-child .rdot { background: #C2410C; border-color: #C2410C; color: #fff; }
+  .btn-urgent { background: #C2410C; color: #fff; }
+  .btn-urgent:hover { background: #9A3412; }
   .h2 { font-size: 28px; line-height: 1.36; font-weight: 600; letter-spacing: -0.02em; }
   @media (min-width: 1024px) { .h2 { font-size: 40px; line-height: 1.3; } }
 
@@ -51,38 +71,41 @@ tailwind.config = {
   .btn:active { transform: scale(0.98); }
   .btn-primary { background: #117C00; color: #fff; }
   .btn-primary:hover { background: #0D6300; }
-  .btn-line { background: #fff; color: #1A1A18; border: 1px solid rgba(26,26,24,0.16); }
-  .btn-line:hover { background: #F5F5F2; }
+  .btn-line { background: transparent; color: #F2F2EE; border: 1px solid rgba(255,255,255,0.22); }
+  .btn-line:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.36); }
   .btn-sm { height: 40px; padding: 0 16px; font-size: 14px; border-radius: 10px; }
-  :focus-visible { outline: 2px solid #117C00; outline-offset: 2px; border-radius: 6px; }
+  :focus-visible { outline: 2px solid #6CC55C; outline-offset: 2px; border-radius: 6px; }
 
   /* 점검표 체크 (바름의 표시) */
   .tick { width: 18px; height: 18px; border-radius: 5px; background: #117C00; color: #fff; display: inline-flex; align-items: center; justify-content: center; flex: none; }
   .tick svg { width: 12px; height: 12px; stroke-width: 2.4; }
-  .tick.open { background: #fff; border: 1.5px solid rgba(26,26,24,0.28); }
+  .tick.open { background: transparent; border: 1.5px solid rgba(255,255,255,0.32); }
 
   /* 전후 비교 */
   .ba { position: relative; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: pan-y; cursor: ew-resize; }
   .ba > svg, .ba-before > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .ba-before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
   .ba-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; }
-  .ba-knob { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: #117C00; color: #fff; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.22); transition: transform .14s var(--ease); }
+  .ba-knob { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: #2563EB; color: #fff; border: 3px solid #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,0.4); transition: transform .14s var(--ease); }
   .ba:active .ba-knob { transform: scale(0.94); }
   .ba-tag { position: absolute; top: 16px; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; }
 
   /* 탭 */
-  .seg { display: inline-flex; padding: 4px; gap: 4px; border-radius: 12px; background: #EDEDE8; }
-  .seg button { height: 40px; padding: 0 16px; border-radius: 8px; font-size: 15px; font-weight: 500; color: #4A4A45; transition: background-color .16s var(--ease), color .16s var(--ease); white-space: nowrap; }
-  .seg button[aria-selected="true"] { background: #fff; color: #0D6300; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+  .seg { display: inline-flex; padding: 4px; gap: 4px; border-radius: 12px; background: #1C1C1A; border: 1px solid rgba(255,255,255,0.08); }
+  .seg button { height: 40px; padding: 0 16px; border-radius: 8px; font-size: 15px; font-weight: 500; color: #B4B4AC; transition: background-color .16s var(--ease), color .16s var(--ease); white-space: nowrap; }
+  .seg button[aria-selected="true"] { background: #2E2E2B; color: #6CC55C; font-weight: 600; box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); }
+  .seg button:not([aria-selected="true"]):hover { color: #F2F2EE; }
 
   .no-sb { scrollbar-width: none; } .no-sb::-webkit-scrollbar { display: none; }
 
   /* 입력 */
-  .field { width: 100%; height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(26,26,24,0.16); background: #fff; font-size: 15px; transition: border-color .16s var(--ease); }
+  .field { width: 100%; height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); background: #151514; color: #F2F2EE; font-size: 15px; transition: border-color .16s var(--ease); }
   textarea.field { height: auto; padding: 12px 14px; resize: none; }
-  .field:focus { outline: none; border-color: #117C00; box-shadow: 0 0 0 3px rgba(17,124,0,0.12); }
+  .field:focus { outline: none; border-color: #6CC55C; box-shadow: 0 0 0 3px rgba(108,197,92,0.18); }
+  .field::placeholder, #quickbar input::placeholder { color: #7E7E77; }
+  select.field option { background: #1C1C1A; color: #F2F2EE; }
   .label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 8px; }
-  select.field { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236F6F68' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; }
+  select.field { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239A9A92' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; }
 
   /* 스크롤 등장: 짧게 한 번 */
   .ptone { filter: saturate(0.82) contrast(1.04); }
@@ -91,10 +114,10 @@ tailwind.config = {
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
 
   /* 히어로 3분 브리핑 슬라이드 */
-  .chip { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; background: #F5F5F2; color: #4A4A45; font-size: 14px; font-weight: 500; }
+  .chip { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; background: #272725; color: #C4C4BC; font-size: 14px; font-weight: 500; }
   .slide { animation: slideIn .35s var(--ease); }
   .slide[hidden] { display: none; }
-  .shot { position: relative; margin-top: 24px; height: 176px; border-radius: 12px; overflow: hidden; background: #F5F5F2; }
+  .shot { position: relative; margin-top: 24px; height: 176px; border-radius: 12px; overflow: hidden; background: #272725; }
   .shot .fb { position: absolute; inset: 0; }
   .shot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .shot.has-img .fb { display: none; }
@@ -108,13 +131,17 @@ tailwind.config = {
   .slide.full > h2 { margin-top: auto; }
   .slide.full .shot { display: none; }
   .slide.full .chip { background: rgba(255,255,255,0.92); color: #1A1A18; }
+  .slide.full .chip.c-b { background: #2563EB; color: #fff; } .slide.full .chip.c-o { background: #C2410C; color: #fff; }
+  .slide.full .chip.c-s { background: #0369A1; color: #fff; } .slide.full .chip.c-g { background: #117C00; color: #fff; }
+  .chip.c-b { background: rgba(37,99,235,0.22); color: #93C5FD; } .chip.c-o { background: rgba(234,88,12,0.2); color: #FDBA74; }
+  .chip.c-s { background: rgba(14,165,233,0.18); color: #7DD3FC; } .chip.c-g { background: rgba(17,124,0,0.28); color: #8FD883; }
   .slide.full .text-ink-500 { color: rgba(255,255,255,0.8); }
   .slide.full .text-ink-700 { color: rgba(255,255,255,0.86); }
   @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  .reel-tab { position: relative; height: 56px; font-size: 14px; color: #6F6F68; transition: color .16s var(--ease), background-color .16s var(--ease); }
-  .reel-tab:hover { color: #1A1A18; background: #F5F5F2; }
-  .reel-tab[aria-selected="true"] { color: #1A1A18; font-weight: 500; }
-  .reel-tab .bar { position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: #117C00; transform: scaleX(0); transform-origin: left; }
+  .reel-tab { position: relative; height: 56px; font-size: 14px; color: #9A9A92; transition: color .16s var(--ease), background-color .16s var(--ease); }
+  .reel-tab:hover { color: #F2F2EE; background: #232321; }
+  .reel-tab[aria-selected="true"] { color: #F2F2EE; font-weight: 600; }
+  .reel-tab .bar { position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: #6CC55C; transform: scaleX(0); transform-origin: left; }
   .reel-tab[aria-selected="true"] .bar { animation: reelFill 7s linear forwards; }
   #reel.paused .reel-tab[aria-selected="true"] .bar { animation-play-state: paused; }
   @keyframes reelFill { to { transform: scaleX(1); } }
@@ -122,7 +149,7 @@ tailwind.config = {
   @media (prefers-reduced-motion: reduce) { .slide { animation: none; } .reel-tab[aria-selected="true"] .bar { animation: none; transform: scaleX(1); } }
 
   /* 모달 */
-  .modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(20, 20, 18, 0.48); opacity: 0; pointer-events: none; transition: opacity .2s var(--ease); }
+  .modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, 0.66); opacity: 0; pointer-events: none; transition: opacity .2s var(--ease); }
   .modal.open { opacity: 1; pointer-events: auto; }
   .modal > div { transform: translateY(8px); transition: transform .2s var(--ease); }
   .modal.open > div { transform: none; }
@@ -134,13 +161,14 @@ tailwind.config = {
   @media (prefers-reduced-motion: reduce) { #quickbar { transition: none; } }
 
   /* 진행 절차: 가로 줄 위 네 지점 */
-  .steps li { position: relative; padding-top: 28px; }
-  .steps li::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 1px; background: rgba(26,26,24,0.16); }
-  .steps li::after { content: ''; position: absolute; left: 0; top: 0; width: 11px; height: 11px; border-radius: 50%; background: #fff; border: 1.5px solid #117C00; }
-  .steps li:last-child::after { background: #117C00; border-color: #117C00; }
+  .steps li { position: relative; padding-top: 24px; }
+  .steps li::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(255,255,255,0.14); }
+  .steps li::after { display: none !important; }
+  .steps li::after { content: ''; position: absolute; left: 0; top: 0; width: 11px; height: 11px; border-radius: 50%; background: #151514; border: 1.5px solid #6CC55C; }
+  .steps li:last-child::after { background: #6CC55C; border-color: #6CC55C; }
 </style>
 </head>
-<body class="bg-white pb-16 lg:pb-[72px]">
+<body class="bg-page pb-16 lg:pb-[72px]">
 
 <!-- 공용 그림 재료: 콘크리트 벽과 그을음 (실제 현장 사진으로 바꿀 자리) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -213,7 +241,7 @@ tailwind.config = {
 </svg>
 
 <!-- 1. 상단 내비게이션 -->
-<header id="top" class="fixed inset-x-0 top-0 z-50 bg-white/95 backdrop-blur border-b hair">
+<header id="top" class="fixed inset-x-0 top-0 z-50 bg-page/90 backdrop-blur border-b hair">
   <div class="max-w-page mx-auto px-5 lg:px-8 h-16 lg:h-[72px] flex items-center justify-between gap-6">
     <a href="#" class="flex items-center gap-3 shrink-0" aria-label="바름 화재복구 홈">
       <img src="data:image/png;base64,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" alt="" width="40" height="40" class="w-9 h-9 lg:w-10 lg:h-10 rounded-full">
@@ -235,7 +263,7 @@ tailwind.config = {
       <button type="button" onclick="openModal('barm-modal')" class="inline-flex items-center gap-1 text-[14px] text-ink-700 hover:text-ink-900 transition-colors">
         쓰레기집·유품정리 <svg class="ic ic-16" data-i="up-right"></svg>
       </button>
-      <a href="tel:01037402602" class="btn btn-primary btn-sm tnum"><svg class="ic ic-16" data-i="phone"></svg>010-3740-2602 긴급상담</a>
+      <a href="tel:01037402602" class="btn btn-urgent btn-sm tnum"><svg class="ic ic-16" data-i="phone"></svg>010-3740-2602 긴급상담</a>
     </div>
 
     <button id="menu-btn" type="button" class="xl:hidden -mr-2 w-10 h-10 inline-flex items-center justify-center rounded-lg text-ink-700 hover:bg-mist transition-colors" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu">
@@ -243,7 +271,7 @@ tailwind.config = {
     </button>
   </div>
 
-  <div id="mobile-menu" class="hidden xl:hidden border-t hair bg-white px-5 pt-2 pb-6">
+  <div id="mobile-menu" class="hidden xl:hidden border-t hair bg-page px-5 pt-2 pb-6">
     <nav class="flex flex-col text-[16px]">
       <a href="#about" class="m-link py-3 border-b hair">회사소개</a>
       <a href="#fire-restoration" class="m-link py-3 border-b hair">화재복구·청소</a>
@@ -265,17 +293,17 @@ tailwind.config = {
 <section class="pt-16 lg:pt-[72px]">
   <div class="max-w-page mx-auto px-5 lg:px-8 py-12 lg:py-20 grid lg:grid-cols-12 gap-12 lg:gap-12 items-center">
     <div class="lg:col-span-6">
-      <p class="text-[15px] font-medium text-ink-500">화재복구 · 특수청소 · <span class="inline-flex items-center gap-1.5 text-brand-dark font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-brand"></span>24시간 접수</span></p>
+      <p class="text-[15px] font-medium text-ink-500">화재복구 · 특수청소 · <span class="eyebrow o nd ml-1 h-7 px-3 text-[13px]"><svg class="ic ic-16" data-i="rocket"></svg>로켓 복구 · 24시간 접수</span></p>
       <h1 class="mt-4 text-[32px] leading-[1.3] lg:text-[48px] lg:leading-[1.25] font-semibold tracking-[-0.025em]">
         그을음과 탄 냄새,<br>
-        <span class="text-brand">바름이 걷어냅니다</span>
+        <span class="text-urgent-light">바름이 걷어냅니다</span>
       </h1>
       <p class="mt-6 text-[16px] lg:text-[18px] leading-[1.7] text-ink-700 max-w-[34rem]">
-        불이 난 집·상가·공장의 특수 세척부터 보험·행정 절차, 설비 유지보수까지 바름이 처음부터 끝까지 맡습니다.
+        불이 난 집·상가·공장의 특수 세척부터 보험·행정 절차, 설비 유지보수까지 바름이 처음부터 끝까지 맡습니다. 접수부터 일상 복귀까지 기다림을 줄인 <strong class="font-semibold text-urgent-light whitespace-nowrap">로켓 복구</strong>로 진행합니다.
       </p>
 
       <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3">
-        <a href="tel:01037402602" class="btn btn-primary sm:min-w-[236px] tnum"><svg class="ic" data-i="phone"></svg>24시간 긴급 상담 010-3740-2602</a>
+        <a href="tel:01037402602" class="btn btn-urgent sm:min-w-[236px] tnum"><svg class="ic" data-i="phone"></svg>24시간 긴급 상담 010-3740-2602</a>
         <a href="https://blog.naver.com/barm-specialclean" target="_blank" rel="noopener noreferrer" class="btn btn-line sm:min-w-[208px]"><span class="w-[18px] h-[18px] rounded-[4px] bg-[#03C75A] text-white text-[12px] font-semibold inline-flex items-center justify-center">N</span>블로그 시공 사례 <svg class="ic ic-16" data-i="up-right"></svg></a>
       </div>
 
@@ -283,12 +311,12 @@ tailwind.config = {
 
     <!-- 히어로 오른쪽: 3분 브리핑 슬라이드 (7초마다 자동 넘김) -->
     <div class="lg:col-span-6">
-      <div id="reel" class="bg-white rounded-[20px] border hair shadow-[0_8px_24px_rgba(0,0,0,0.06)] overflow-hidden" aria-roledescription="carousel" aria-label="바름 3분 브리핑">
+      <div id="reel" class="bg-surface rounded-[20px] border hair shadow-[0_12px_32px_rgba(0,0,0,0.45)] overflow-hidden" aria-roledescription="carousel" aria-label="바름 3분 브리핑">
         <div class="relative p-6 sm:p-8 min-h-[500px] sm:min-h-[464px]">
           <!-- 01 방송검증 -->
           <article class="slide" data-n="0" aria-roledescription="slide" aria-label="1 / 4">
             <div class="flex items-center justify-between">
-              <span class="chip">방송·언론 검증</span><span class="text-[14px] text-ink-500 tnum">01 / 04</span>
+              <span class="chip c-b">방송·언론 검증</span><span class="text-[14px] text-ink-500 tnum">01 / 04</span>
             </div>
             <h2 class="mt-6 text-[24px] sm:text-[28px] leading-[1.38] font-semibold tracking-[-0.02em]">방송이 확인한<br>특수청소·복구 현장 경험</h2>
             <p class="mt-3 text-[15px] sm:text-[16px] leading-[1.7] text-ink-700">SBS 「그것이 알고싶다」, KBS에서 바름 대표가 현장에서 일하는 방식을 소개했습니다.</p>
@@ -305,7 +333,7 @@ tailwind.config = {
           <!-- 02 정밀진단 -->
           <article class="slide" data-n="1" aria-roledescription="slide" aria-label="2 / 4" hidden>
             <div class="flex items-center justify-between">
-              <span class="chip">항목별 정밀 진단</span><span class="text-[14px] text-ink-500 tnum">02 / 04</span>
+              <span class="chip c-o">항목별 정밀 진단</span><span class="text-[14px] text-ink-500 tnum">02 / 04</span>
             </div>
             <h2 class="mt-6 text-[24px] sm:text-[28px] leading-[1.38] font-semibold tracking-[-0.02em]">뭉뚱그린 견적 대신<br>항목별로 빠짐없이</h2>
             <p class="mt-3 text-[15px] sm:text-[16px] leading-[1.7] text-ink-700">의류·가재도구·마감재부터 가전 내부 분진까지, 모르면 놓치는 피해 항목을 하나씩 찾아 견적서에 담습니다.</p>
@@ -314,7 +342,7 @@ tailwind.config = {
             <ul class="fb flex flex-col justify-center divide-y divide-[rgba(26,26,24,0.08)] text-[15px]">
               <li class="flex items-center gap-3 px-4 py-3"><span class="tick"><svg class="ic" data-i="check"></svg></span><span class="flex-1">주방 벽면·천장 그을음</span><span class="text-[13px] text-ink-500">드라이아이스</span></li>
               <li class="flex items-center gap-3 px-4 py-3"><span class="tick"><svg class="ic" data-i="check"></svg></span><span class="flex-1">냉장고·세탁기 내부 분진</span><span class="text-[13px] text-ink-500">분해 점검</span></li>
-              <li class="flex items-center gap-3 px-4 py-3"><span class="tick open"></span><span class="flex-1">인접 세대 피해</span><span class="text-[13px] text-brand font-medium">건물 보험 확인 중</span></li>
+              <li class="flex items-center gap-3 px-4 py-3"><span class="tick open"></span><span class="flex-1">인접 세대 피해</span><span class="text-[13px] text-leaf font-medium">건물 보험 확인 중</span></li>
             </ul>
             </div>
           </article>
@@ -322,7 +350,7 @@ tailwind.config = {
           <!-- 03 특수장비 -->
           <article class="slide" data-n="2" aria-roledescription="slide" aria-label="3 / 4" hidden>
             <div class="flex items-center justify-between">
-              <span class="chip">특수 세척 장비</span><span class="text-[14px] text-ink-500 tnum">03 / 04</span>
+              <span class="chip c-s">특수 세척 장비</span><span class="text-[14px] text-ink-500 tnum">03 / 04</span>
             </div>
             <h2 class="mt-6 text-[24px] sm:text-[28px] leading-[1.38] font-semibold tracking-[-0.02em]">드라이아이스·샌드블라스트로<br>그을음만 걷어냅니다</h2>
             <p class="mt-3 text-[15px] sm:text-[16px] leading-[1.7] text-ink-700">콘크리트·철골·정밀 설비를 상하게 하지 않고, 탄화 그을음과 탄 냄새를 근본부터 없앱니다.</p>
@@ -333,7 +361,7 @@ tailwind.config = {
               <svg viewBox="560 180 600 300" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full" style="clip-path: inset(0 50% 0 0)"><use href="#wall" width="1200" height="600"/><use href="#soot" width="1200" height="600"/></svg>
               <span class="absolute inset-y-0 left-1/2 w-0.5 -ml-px bg-white"></span>
               <span class="absolute top-3 left-3 px-2.5 h-7 inline-flex items-center rounded-md bg-[#1A1A18]/85 text-white text-[12px] font-medium">작업 전</span>
-              <span class="absolute top-3 right-3 px-2.5 h-7 inline-flex items-center rounded-md bg-white text-[12px] font-medium">작업 후</span>
+              <span class="absolute top-3 right-3 px-2.5 h-7 inline-flex items-center rounded-md bg-[#F2F2EE] text-[#1A1A18] text-[12px] font-medium">작업 후</span>
              </div>
             </div>
           </article>
@@ -341,17 +369,17 @@ tailwind.config = {
           <!-- 04 일상복귀 -->
           <article class="slide" data-n="3" aria-roledescription="slide" aria-label="4 / 4" hidden>
             <div class="flex items-center justify-between">
-              <span class="chip">빠른 일상 복귀</span><span class="text-[14px] text-ink-500 tnum">04 / 04</span>
+              <span class="chip c-o">로켓 복구 · 빠른 일상 복귀</span><span class="text-[14px] text-ink-500 tnum">04 / 04</span>
             </div>
             <h2 class="mt-6 text-[24px] sm:text-[28px] leading-[1.38] font-semibold tracking-[-0.02em]">접수부터 검수까지<br>한 번에 끝냅니다</h2>
             <p class="mt-3 text-[15px] sm:text-[16px] leading-[1.7] text-ink-700">24시간 접수 뒤 바로 현장에 나가고, 남은 냄새와 분진까지 최종 점검한 뒤 공간을 돌려드립니다.</p>
             <!-- 이미지 자리: images/brief_04.jpg (없으면 아래 4단계가 보입니다) -->
             <div class="shot" data-img="images/brief_04" data-alt="청소를 마친 밝고 깨끗한 빈 실내">
             <ol class="fb grid grid-cols-4 content-center gap-2 p-3 text-center">
-              <li class="rounded-xl bg-white px-2 py-4"><span class="block text-[12px] text-ink-500 tnum">STEP 1</span><span class="block mt-1 text-[14px] font-medium">접수·방문</span></li>
-              <li class="rounded-xl bg-white px-2 py-4"><span class="block text-[12px] text-ink-500 tnum">STEP 2</span><span class="block mt-1 text-[14px] font-medium">진단·견적</span></li>
-              <li class="rounded-xl bg-white px-2 py-4"><span class="block text-[12px] text-ink-500 tnum">STEP 3</span><span class="block mt-1 text-[14px] font-medium">복구 시공</span></li>
-              <li class="rounded-xl bg-brand-tint px-2 py-4"><span class="block text-[12px] text-brand tnum">STEP 4</span><span class="block mt-1 text-[14px] font-medium text-brand">최종 검수</span></li>
+              <li class="rounded-xl bg-surface px-2 py-4"><span class="block text-[12px] text-ink-500 tnum">STEP 1</span><span class="block mt-1 text-[14px] font-medium">접수·방문</span></li>
+              <li class="rounded-xl bg-surface px-2 py-4"><span class="block text-[12px] text-ink-500 tnum">STEP 2</span><span class="block mt-1 text-[14px] font-medium">진단·견적</span></li>
+              <li class="rounded-xl bg-surface px-2 py-4"><span class="block text-[12px] text-ink-500 tnum">STEP 3</span><span class="block mt-1 text-[14px] font-medium">복구 시공</span></li>
+              <li class="rounded-xl bg-brand-tint px-2 py-4"><span class="block text-[12px] text-leaf tnum">STEP 4</span><span class="block mt-1 text-[14px] font-medium text-leaf">최종 검수</span></li>
             </ol>
             </div>
           </article>
@@ -361,9 +389,45 @@ tailwind.config = {
           <button type="button" class="reel-tab" role="tab" aria-selected="true" data-go="0"><span class="bar"></span><span class="tnum">01</span> 방송검증</button>
           <button type="button" class="reel-tab" role="tab" aria-selected="false" data-go="1"><span class="bar"></span><span class="tnum">02</span> 정밀진단</button>
           <button type="button" class="reel-tab" role="tab" aria-selected="false" data-go="2"><span class="bar"></span><span class="tnum">03</span> 특수장비</button>
-          <button type="button" class="reel-tab" role="tab" aria-selected="false" data-go="3"><span class="bar"></span><span class="tnum">04</span> 일상복귀</button>
+          <button type="button" class="reel-tab" role="tab" aria-selected="false" data-go="3"><span class="bar"></span><span class="tnum">04</span> 로켓복구</button>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2-1. 로켓 복구 -->
+<section id="rocket" class="pb-20 lg:pb-28">
+  <div class="max-w-page mx-auto px-5 lg:px-8">
+    <div class="reveal rounded-[20px] bg-surface border border-[rgba(251,146,60,0.30)] p-6 sm:p-10 lg:p-12">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 lg:items-center">
+        <div class="lg:col-span-5">
+          <p class="eyebrow o nd"><svg class="ic ic-16" data-i="rocket"></svg>로켓 복구</p>
+          <h2 class="h2 mt-5">기다리는 시간까지 줄이는<br><span class="text-urgent-light">바름의 로켓 복구</span></h2>
+          <p class="mt-5 text-[16px] leading-[1.75] text-ink-700">화재 피해는 시간이 지날수록 그을음과 냄새가 깊이 배어 복구가 어려워집니다. 바름은 접수부터 일상 복귀까지 멈추지 않고 한 번에 진행합니다.</p>
+        </div>
+        <ul class="lg:col-span-7 grid gap-3">
+          <li class="flex gap-4 rounded-2xl bg-page border hair p-5">
+            <span class="num num-o shrink-0"><svg class="ic ic-20" data-i="clock"></svg></span>
+            <div><h3 class="text-[18px] font-semibold">24시간 접수, 바로 출동</h3><p class="mt-1.5 text-[15px] leading-[1.7] text-ink-700">연락을 받으면 바로 현장에 나가 피해 규모를 확인하고 초기 안전 조치를 합니다.</p></div>
+          </li>
+          <li class="flex gap-4 rounded-2xl bg-page border hair p-5">
+            <span class="num num-b shrink-0"><svg class="ic ic-20" data-i="clipboard"></svg></span>
+            <div><h3 class="text-[18px] font-semibold">진단·보험·시공을 한 팀에서</h3><p class="mt-1.5 text-[15px] leading-[1.7] text-ink-700">업체를 따로 찾고 일정을 맞추느라 기다릴 필요가 없습니다. 손해사정 연계부터 특수 세척까지 바름이 이어서 진행합니다.</p></div>
+          </li>
+          <li class="flex gap-4 rounded-2xl bg-page border hair p-5">
+            <span class="num num-g shrink-0"><svg class="ic ic-20" data-i="home"></svg></span>
+            <div><h3 class="text-[18px] font-semibold">빠른 일상 복귀</h3><p class="mt-1.5 text-[15px] leading-[1.7] text-ink-700">남은 냄새와 분진까지 최종 점검을 마치고, 바로 생활하실 수 있는 공간으로 돌려드립니다.</p></div>
+          </li>
+        </ul>
+      </div>
+      <ol class="rtrack mt-10 lg:mt-12 pt-8 border-t hair" aria-label="로켓 복구 흐름">
+        <li><span class="rdot tnum">1</span>접수</li>
+        <li><span class="rdot tnum">2</span>출동</li>
+        <li><span class="rdot tnum">3</span>진단</li>
+        <li><span class="rdot tnum">4</span>시공</li>
+        <li><span class="rdot"><svg class="ic ic-16" data-i="rocket"></svg></span>일상 복귀</li>
+      </ol>
     </div>
   </div>
 </section>
@@ -372,27 +436,27 @@ tailwind.config = {
 <section id="one-stop" class="py-20 lg:py-28 border-t hair">
   <div class="max-w-page mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12">
     <div class="lg:col-span-5 reveal">
-      <p class="eyebrow">화재 직후</p>
-      <h2 class="h2 mt-5">오늘 밤 어디서 자야 할지,<br>그을린 옷은 어떻게 할지<br><span class="text-brand">막막하신가요?</span></h2>
+      <p class="eyebrow o">화재 직후</p>
+      <h2 class="h2 mt-5">오늘 밤 어디서 자야 할지,<br>그을린 옷은 어떻게 할지<br><span class="text-urgent-light">막막하신가요?</span></h2>
       <p class="mt-5 text-[16px] leading-[1.7] text-ink-700 max-w-[28rem]">화재 직후 가장 먼저 부딪히는 의식주 문제와 행정 절차를 바름이 순서대로 함께 정리합니다.</p>
     </div>
     <ol class="lg:col-span-7 border-t hair">
       <li class="reveal grid grid-cols-[48px_1fr] sm:grid-cols-[64px_1fr] gap-4 py-8 border-b hair">
-        <span class="text-[15px] font-semibold text-brand tnum pt-1">01</span>
+        <span class="num num-o">01</span>
         <div>
           <h3 class="text-[20px] font-semibold">복잡한 행정·보험 절차를 한 번에</h3>
           <p class="mt-3 text-[15px] lg:text-[16px] leading-[1.75] text-ink-700">화재 전문 독립 손해사정사와 협업해 객관적인 피해 파악부터, 경황이 없어 챙기기 어려운 서류 준비까지 함께 진행합니다.</p>
         </div>
       </li>
       <li class="reveal grid grid-cols-[48px_1fr] sm:grid-cols-[64px_1fr] gap-4 py-8 border-b hair">
-        <span class="text-[15px] font-semibold text-brand tnum pt-1">02</span>
+        <span class="num num-o">02</span>
         <div>
           <h3 class="text-[20px] font-semibold">그을음 세탁부터 임시 숙소까지</h3>
           <p class="mt-3 text-[15px] lg:text-[16px] leading-[1.75] text-ink-700">의류·가재도구 분류와 정리, 보험 약관에 따른 임시 숙소비·교통비 안내까지 당장 필요한 것부터 챙깁니다.</p>
         </div>
       </li>
       <li class="reveal grid grid-cols-[48px_1fr] sm:grid-cols-[64px_1fr] gap-4 py-8 border-b hair">
-        <span class="text-[15px] font-semibold text-brand tnum pt-1">03</span>
+        <span class="num num-o">03</span>
         <div>
           <h3 class="text-[20px] font-semibold">보험이 없어도 대안을 찾습니다</h3>
           <p class="mt-3 text-[15px] lg:text-[16px] leading-[1.75] text-ink-700">개인 화재보험이 없다면 아파트·상가 건물 보험이 공용부나 인접 세대에 적용되는지 먼저 확인하고, 현실적인 복구 방법을 제시합니다.</p>
@@ -407,8 +471,8 @@ tailwind.config = {
   <div class="max-w-page mx-auto px-5 lg:px-8">
     <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 reveal">
       <div>
-        <p class="eyebrow">시공 전후</p>
-        <h2 class="h2 mt-5">그을음은 지우고,<br><span class="text-brand">벽은 그대로 남깁니다</span></h2>
+        <p class="eyebrow b">시공 전후</p>
+        <h2 class="h2 mt-5">그을음은 지우고,<br><span class="text-restore-light">벽은 그대로 남깁니다</span></h2>
       </div>
       <p class="text-[16px] leading-[1.7] text-ink-700 lg:max-w-[26rem] lg:text-right">가운데 손잡이를 좌우로 움직여 드라이아이스·샌드블라스트 세척 전후를 비교해 보세요.</p>
     </div>
@@ -416,10 +480,10 @@ tailwind.config = {
     <div class="mt-10 reveal">
       <div id="ba" class="ba rounded-[20px] aspect-[4/3] sm:aspect-[16/8] bg-[#D5D2CB]">
         <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#wall" width="1200" height="600"/></svg>
-        <span class="ba-tag right-4 bg-white text-ink-900">작업 후</span>
+        <span class="ba-tag right-4 bg-restore text-white">작업 후 · 특수 세척 복원</span>
         <div class="ba-before">
           <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#wall" width="1200" height="600"/><use href="#soot" width="1200" height="600"/></svg>
-          <span class="ba-tag left-4 bg-[#1A1A18]/85 text-white">작업 전</span>
+          <span class="ba-tag left-4 bg-urgent text-white">작업 전 · 그을음 피해</span>
         </div>
         <div class="ba-handle">
           <div id="ba-knob" class="ba-knob" role="slider" tabindex="0" aria-label="작업 전후 비교" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
@@ -440,7 +504,7 @@ tailwind.config = {
         </div>
       </div>
 
-      <div class="mt-6 bg-white rounded-[20px] border hair p-6 sm:p-10">
+      <div class="mt-6 bg-surface rounded-[20px] border hair p-6 sm:p-10">
         <div id="tab-fire" role="tabpanel" aria-labelledby="t-fire" class="tab grid lg:grid-cols-2 gap-8 lg:gap-16">
           <div>
             <h3 class="text-[24px] lg:text-[28px] leading-[1.4] font-semibold tracking-[-0.02em]">그을음과 탄 냄새의<br>근원까지 지우는 특수 세척</h3>
@@ -490,13 +554,13 @@ tailwind.config = {
     </div>
 
     <!-- 네이버 블로그 시공 사례(포트폴리오) 바로가기 -->
-    <div class="reveal mt-12 lg:mt-16 rounded-[20px] bg-[#1A1A18] text-white px-6 py-10 sm:px-12 lg:py-14 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+    <div class="reveal mt-12 lg:mt-16 rounded-[20px] bg-surface border hair text-white px-6 py-10 sm:px-12 lg:py-14 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
       <div>
         <p class="inline-flex items-center gap-2 text-[14px] font-medium text-white/60"><span class="w-[18px] h-[18px] rounded-[4px] bg-[#03C75A] text-white text-[12px] font-semibold inline-flex items-center justify-center">N</span>네이버 블로그 · 공식 포트폴리오</p>
         <h2 class="mt-3 text-[24px] lg:text-[28px] leading-[1.4] font-semibold tracking-[-0.02em]">바름의 화재청소·설비 유지보수<br class="hidden sm:block"> 공식 블로그 포트폴리오</h2>
         <p class="mt-4 text-[15px] lg:text-[16px] leading-[1.7] text-white/70">실제 주택·상가·공장 화재복구 현장 사진과 작업 후기, 설비 유지보수 시공 사례를<br class="hidden lg:block"> 네이버 블로그에서 확인하실 수 있습니다.</p>
       </div>
-      <a href="https://blog.naver.com/barm-specialclean" target="_blank" rel="noopener noreferrer" class="btn bg-white text-ink-900 hover:bg-[#EDEDE8] shrink-0">공식 블로그 포트폴리오 보러가기 <svg class="ic" data-i="up-right"></svg></a>
+      <a href="https://blog.naver.com/barm-specialclean" target="_blank" rel="noopener noreferrer" class="btn bg-[#F2F2EE] text-[#1A1A18] hover:bg-white shrink-0">공식 블로그 포트폴리오 보러가기 <svg class="ic" data-i="up-right"></svg></a>
     </div>
   </div>
 </section>
@@ -505,8 +569,8 @@ tailwind.config = {
 <section id="about" class="py-20 lg:py-28">
   <div class="max-w-page mx-auto px-5 lg:px-8">
     <div class="max-w-[40rem] reveal">
-      <p class="eyebrow">바름의 원칙</p>
-      <h2 class="h2 mt-5">억울한 손실을 막는<br><span class="text-brand">세 가지 원칙</span></h2>
+      <p class="eyebrow b">바름의 원칙</p>
+      <h2 class="h2 mt-5">억울한 손실을 막는<br><span class="text-restore-light">세 가지 원칙</span></h2>
       <p class="mt-5 text-[16px] leading-[1.7] text-ink-700">단순 청소를 넘어, 마땅히 보호받아야 할 복구 권리를 끝까지 챙깁니다.</p>
     </div>
 
@@ -514,19 +578,19 @@ tailwind.config = {
     <div class="mt-12 lg:mt-16 grid md:grid-cols-3 gap-x-8 gap-y-12">
       <article class="reveal">
         <img src="images/principle_01.jpg" alt="안전모를 쓴 점검자들이 현장 벽면 상태를 확인하는 모습" loading="lazy" class="ptone w-full aspect-[4/3] object-cover rounded-[12px] bg-raised" style="object-position: 50% 40%">
-        <p class="mt-6 text-[14px] font-semibold text-brand tnum">원칙 01</p>
+        <p class="mt-6"><span class="pill tnum bg-restore text-white">원칙 01</span></p>
         <h3 class="mt-3 text-[20px] leading-[1.45] font-semibold">뭉뚱그린 견적 대신<br>항목별 정밀 진단</h3>
         <p class="mt-4 text-[15px] leading-[1.75] text-ink-700">모르면 놓치는 피해 항목을 하나도 빠짐없이 찾아냅니다. 의류·가재도구·마감재별로 세세하게 분석해 정당한 복구 권리를 지켜드립니다.</p>
       </article>
       <article class="reveal">
         <img src="images/principle_02.jpg" alt="장갑을 낀 기술자가 계측기로 전기 설비를 점검하는 모습" loading="lazy" class="ptone w-full aspect-[4/3] object-cover rounded-[12px] bg-raised" style="object-position: 50% 50%">
-        <p class="mt-6 text-[14px] font-semibold text-brand tnum">원칙 02</p>
+        <p class="mt-6"><span class="pill tnum bg-urgent text-white">원칙 02</span></p>
         <h3 class="mt-3 text-[20px] leading-[1.45] font-semibold">보이지 않는 가전·설비의<br>2차 피해까지</h3>
         <p class="mt-4 text-[15px] leading-[1.75] text-ink-700">겉보기에 멀쩡한 냉장고·세탁기라도 화재 때 모터로 들어간 분진과 소방수 침수는 2차 화재의 원인이 됩니다. 내부 오염까지 진단해 피해가 누락되지 않게 합니다.</p>
       </article>
       <article class="reveal">
         <img src="images/principle_03.jpg" alt="상담 서류에 내용을 기록하는 모습" loading="lazy" class="ptone w-full aspect-[4/3] object-cover rounded-[12px] bg-raised" style="object-position: 50% 50%">
-        <p class="mt-6 text-[14px] font-semibold text-brand tnum">원칙 03</p>
+        <p class="mt-6"><span class="pill tnum bg-[#F2F2EE] text-[#1A1A18]">원칙 03</span></p>
         <!-- 대표 확인 필요: 공직(교사) 출신 이력 (이 페이지에서는 여기 한 곳에만 씀) -->
         <h3 class="mt-3 text-[20px] leading-[1.45] font-semibold">공직(교사) 출신 대표의<br>투명한 상담</h3>
         <p class="mt-4 text-[15px] leading-[1.75] text-ink-700">과장된 영업이나 불투명한 추가 비용 없이, 공직에서 지켜 온 원칙과 책임감으로 보호받아야 할 부분을 끝까지 함께 챙깁니다.</p>
@@ -540,31 +604,31 @@ tailwind.config = {
   <div class="max-w-page mx-auto px-5 lg:px-8">
     <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 reveal">
       <div>
-        <p class="eyebrow">진행 절차</p>
-        <h2 class="h2 mt-5">접수부터 일상 복귀까지<br><span class="text-brand">네 단계</span>로 진행합니다</h2>
+        <p class="eyebrow o nd"><svg class="ic ic-16" data-i="rocket"></svg>로켓 복구 절차</p>
+        <h2 class="h2 mt-5">접수부터 일상 복귀까지<br><span class="text-urgent-light">네 단계 로켓 복구</span>로 끝냅니다</h2>
       </div>
       <a href="#consult" class="btn btn-line btn-sm self-start sm:self-auto">상담 신청 <svg class="ic ic-16" data-i="right"></svg></a>
     </div>
 
     <ol class="steps mt-12 lg:mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10 lg:gap-x-0">
       <li class="reveal lg:pr-8">
-        <span class="text-[14px] font-semibold text-brand tnum">01</span>
-        <h3 class="mt-2 text-[18px] font-semibold">24시간 접수, 긴급 방문</h3>
+        <span class="num num-o">01</span>
+        <h3 class="mt-4 text-[18px] font-semibold">24시간 접수, 긴급 방문</h3>
         <p class="mt-2 text-[15px] leading-[1.7] text-ink-700">연락을 받으면 바로 현장에 나가 피해 규모를 확인하고 초기 안전 조치를 합니다.</p>
       </li>
       <li class="reveal lg:pr-8">
-        <span class="text-[14px] font-semibold text-brand tnum">02</span>
-        <h3 class="mt-2 text-[18px] font-semibold">누락 없는 분석, 투명 견적</h3>
+        <span class="num num-b">02</span>
+        <h3 class="mt-4 text-[18px] font-semibold">누락 없는 분석, 투명 견적</h3>
         <p class="mt-2 text-[15px] leading-[1.7] text-ink-700">품목별 피해 내역과 2차 피해 위험을 분석해 맞춤 복구 계획을 세웁니다.</p>
       </li>
       <li class="reveal lg:pr-8">
-        <span class="text-[14px] font-semibold text-brand tnum">03</span>
-        <h3 class="mt-2 text-[18px] font-semibold">손해사정 연계, 복구 시공</h3>
+        <span class="num num-s">03</span>
+        <h3 class="mt-4 text-[18px] font-semibold">손해사정 연계, 복구 시공</h3>
         <p class="mt-2 text-[15px] leading-[1.7] text-ink-700">독립 손해사정사의 행정 지원과 함께 샌드블라스트·드라이아이스 특수 세척을 시공합니다.</p>
       </li>
       <li class="reveal lg:pr-8">
-        <span class="text-[14px] font-semibold text-brand tnum">04</span>
-        <h3 class="mt-2 text-[18px] font-semibold">최종 검수, 일상 복귀</h3>
+        <span class="num num-g">04</span>
+        <h3 class="mt-4 text-[18px] font-semibold">최종 검수, 일상 복귀</h3>
         <p class="mt-2 text-[15px] leading-[1.7] text-ink-700">남은 냄새와 유해 분진을 마지막으로 점검한 뒤, 안심하고 머물 수 있는 공간을 인도합니다.</p>
       </li>
     </ol>
@@ -581,26 +645,26 @@ tailwind.config = {
 
     <div class="order-1 lg:order-2">
       <div class="reveal">
-        <p class="eyebrow">기업 · 관공서</p>
-        <h2 class="h2 mt-5">주택부터 공장·관공서 설비까지<br><span class="text-brand">바름이 맡습니다</span></h2>
+        <p class="eyebrow b">기업 · 관공서</p>
+        <h2 class="h2 mt-5">주택부터 공장·관공서 설비까지<br><span class="text-restore-light">바름이 맡습니다</span></h2>
       </div>
       <ul class="mt-8 space-y-3">
         <li class="reveal flex gap-4 p-5 rounded-2xl border hair">
-          <svg class="ic ic-20 mt-0.5 text-brand" data-i="factory"></svg>
+          <svg class="ic ic-20 mt-0.5 text-restore-light" data-i="factory"></svg>
           <div>
             <h3 class="text-[16px] font-semibold">공장 화재 복구, 생산라인 오버홀</h3>
             <p class="mt-1 text-[15px] leading-[1.65] text-ink-700">화재로 오염된 기계·설비·배관을 비파괴 특수 세척해 가동 손실을 줄입니다.</p>
           </div>
         </li>
         <li class="reveal flex gap-4 p-5 rounded-2xl border hair">
-          <svg class="ic ic-20 mt-0.5 text-brand" data-i="drops"></svg>
+          <svg class="ic ic-20 mt-0.5 text-restore-light" data-i="drops"></svg>
           <div>
             <h3 class="text-[16px] font-semibold">수처리·대기 설비 정밀 청소</h3>
             <p class="mt-1 text-[15px] leading-[1.65] text-ink-700">하수종말처리장, 필터프레스, 집진기 등 환경 설비의 슬러지와 분진을 전문 장비로 정비합니다.</p>
           </div>
         </li>
         <li class="reveal flex gap-4 p-5 rounded-2xl border hair">
-          <svg class="ic ic-20 mt-0.5 text-brand" data-i="landmark"></svg>
+          <svg class="ic ic-20 mt-0.5 text-restore-light" data-i="landmark"></svg>
           <div>
             <h3 class="text-[16px] font-semibold">학교 강당·관공서 시설 유지보수</h3>
             <p class="mt-1 text-[15px] leading-[1.65] text-ink-700">학교 강당, 공공기관, 대형 상업시설의 고소 작업과 정기 위생·설비 유지보수를 맡습니다.</p>
@@ -613,9 +677,9 @@ tailwind.config = {
   <div class="max-w-page mx-auto px-5 lg:px-8 mt-12 lg:mt-16 reveal">
     <!-- 대표 확인 필요: 아래 세 문구 (이 페이지에서는 여기 한 곳에만 씀) -->
     <ul class="grid sm:grid-cols-3 border-y hair text-[15px] text-ink-700">
-      <li class="flex items-center gap-3 py-5 sm:pr-6"><svg class="ic text-brand" data-i="shield"></svg>위생용역업 정식 인허가 기업</li>
-      <li class="flex items-center gap-3 py-5 sm:px-6 border-t sm:border-t-0 sm:border-l hair"><svg class="ic text-brand" data-i="shield"></svg>학교·관공서·대기업 설비 유지보수 실적</li>
-      <li class="flex items-center gap-3 py-5 sm:pl-6 border-t sm:border-t-0 sm:border-l hair"><svg class="ic text-brand" data-i="shield"></svg>산업안전보건 기준 준수 시공</li>
+      <li class="flex items-center gap-3 py-5 sm:pr-6"><svg class="ic text-leaf" data-i="shield"></svg>위생용역업 정식 인허가 기업</li>
+      <li class="flex items-center gap-3 py-5 sm:px-6 border-t sm:border-t-0 sm:border-l hair"><svg class="ic text-leaf" data-i="shield"></svg>학교·관공서·대기업 설비 유지보수 실적</li>
+      <li class="flex items-center gap-3 py-5 sm:pl-6 border-t sm:border-t-0 sm:border-l hair"><svg class="ic text-leaf" data-i="shield"></svg>산업안전보건 기준 준수 시공</li>
     </ul>
   </div>
 </section>
@@ -623,13 +687,13 @@ tailwind.config = {
 <!-- 8. 특수청소(쓰레기집·유품정리) 안내 -->
 <section class="pb-20 lg:pb-28">
   <div class="max-w-page mx-auto px-5 lg:px-8">
-    <div class="reveal rounded-[20px] bg-brand-deep text-white px-6 py-12 sm:px-12 lg:py-16 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+    <div class="reveal rounded-[20px] bg-brand-deep border border-[rgba(108,197,92,0.22)] text-white px-6 py-12 sm:px-12 lg:py-16 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
       <div>
         <p class="text-[14px] font-medium text-white/60">특수청소 바름</p>
         <h2 class="mt-3 text-[24px] lg:text-[28px] leading-[1.4] font-semibold tracking-[-0.02em]">쓰레기집 청소·유품정리·고독사 현장은<br class="hidden sm:block"> 특수청소 바름에서 따로 상담합니다</h2>
         <p class="mt-4 text-[15px] lg:text-[16px] leading-[1.7] text-white/70">비밀을 지키는 맞춤 상담은 특수청소 바름 공식 홈페이지에서 받으실 수 있습니다.</p>
       </div>
-      <button type="button" onclick="openModal('barm-modal')" class="btn bg-white text-ink-900 hover:bg-[#EDEDE8] shrink-0">특수청소 바름 바로가기 <svg class="ic" data-i="up-right"></svg></button>
+      <button type="button" onclick="openModal('barm-modal')" class="btn bg-[#F2F2EE] text-[#1A1A18] hover:bg-white shrink-0">특수청소 바름 바로가기 <svg class="ic" data-i="up-right"></svg></button>
     </div>
   </div>
 </section>
@@ -638,20 +702,20 @@ tailwind.config = {
 <section id="consult" class="py-20 lg:py-28 bg-mist">
   <div class="max-w-page mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12">
     <div class="lg:col-span-5 reveal">
-      <p class="eyebrow">무료 상담</p>
-      <h2 class="h2 mt-5">현장 상황을 남겨주시면<br><span class="text-brand">바로 연락드립니다</span></h2>
+      <p class="eyebrow o">무료 상담</p>
+      <h2 class="h2 mt-5">현장 상황을 남겨주시면<br><span class="text-urgent-light">바로 연락드립니다</span></h2>
       <p class="mt-5 text-[16px] leading-[1.7] text-ink-700">24시간 접수합니다. 담당자가 내용을 확인한 뒤 연락드려 방문 일정과 견적을 안내합니다.</p>
 
       <div class="mt-8 space-y-3">
-        <a href="tel:01037402602" class="flex items-center gap-4 p-5 rounded-2xl bg-white border hair hover:border-[rgba(26,26,24,0.24)] transition-colors">
-          <span class="w-11 h-11 rounded-[10px] bg-brand text-white inline-flex items-center justify-center"><svg class="ic" data-i="phone"></svg></span>
+        <a href="tel:01037402602" class="flex items-center gap-4 p-5 rounded-2xl bg-surface border hair hover:border-[rgba(255,255,255,0.26)] transition-colors">
+          <span class="w-11 h-11 rounded-[10px] bg-urgent text-white inline-flex items-center justify-center"><svg class="ic" data-i="phone"></svg></span>
           <span>
-            <span class="block text-[13px] font-medium text-brand-dark">전화 상담 · 24시간</span>
+            <span class="block text-[13px] font-semibold text-urgent-light">전화 상담 · 24시간</span>
             <span class="block mt-0.5 text-[20px] font-semibold tnum">010-3740-2602</span>
           </span>
         </a>
-        <a href="https://open.kakao.com/o/sY6w8nIf" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-5 rounded-2xl bg-white border hair hover:border-[rgba(26,26,24,0.24)] transition-colors">
-          <span class="w-11 h-11 rounded-[10px] bg-ink-900 text-white inline-flex items-center justify-center"><svg class="ic" data-i="chat"></svg></span>
+        <a href="https://open.kakao.com/o/sY6w8nIf" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-5 rounded-2xl bg-surface border hair hover:border-[rgba(255,255,255,0.26)] transition-colors">
+          <span class="w-11 h-11 rounded-[10px] bg-[#F2F2EE] text-[#1A1A18] inline-flex items-center justify-center"><svg class="ic" data-i="chat"></svg></span>
           <span>
             <span class="block text-[13px] text-ink-500">카카오톡 상담</span>
             <span class="block mt-0.5 text-[18px] font-medium">카카오톡으로 문의하기</span>
@@ -660,7 +724,7 @@ tailwind.config = {
       </div>
     </div>
 
-    <form id="consult-form" class="lg:col-span-7 reveal bg-white rounded-[20px] border hair p-6 sm:p-8 space-y-5" novalidate>
+    <form id="consult-form" class="lg:col-span-7 reveal bg-surface rounded-[20px] border hair p-6 sm:p-8 space-y-5" novalidate>
       <div class="grid sm:grid-cols-2 gap-5">
         <div>
           <label for="user-name" class="label">성함 / 담당자명 <span class="text-ink-500">*</span></label>
@@ -707,7 +771,7 @@ tailwind.config = {
 </main>
 
 <!-- 10. 푸터 -->
-<footer class="bg-[#161614] text-white/60 text-[14px]">
+<footer class="bg-[#080808] border-t hair text-white/60 text-[14px]">
   <div class="max-w-page mx-auto px-5 lg:px-8 py-12 lg:py-16">
     <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-8 pb-8 border-b border-white/10">
       <div class="flex items-center gap-3">
@@ -727,21 +791,21 @@ tailwind.config = {
       <p>상호 바름 · 대표 박정완 · 사업자등록번호 <span class="tnum">143-33-01395</span></p>
       <p>주소 경기도 수원시 영통구 신원로 299, 4층 01호 · 전화 <span class="tnum">010-3740-2602</span></p>
       <!-- 대표 확인 필요: 전국 긴급 출동 범위 (이 페이지에서는 여기 한 곳에만 씀) -->
-      <p class="pt-4 text-white/40">© 2026 바름 (BARM) · 전국 24시간 긴급 출동</p>
+      <p class="pt-4 text-white/55">© 2026 바름 (BARM) · 전국 24시간 긴급 출동</p>
     </div>
   </div>
 </footer>
 
 <!-- 하단 빠른 상담 바 (데스크톱) -->
-<div id="quickbar" class="hidden lg:block fixed inset-x-0 bottom-0 z-40 bg-[#1A1A18] text-white">
+<div id="quickbar" class="hidden lg:block fixed inset-x-0 bottom-0 z-40 bg-[#1C1C1A] border-t hair text-white">
   <form id="quick-form" class="max-w-page mx-auto px-8 h-[72px] flex items-center gap-4" novalidate>
     <span class="w-10 h-10 rounded-full bg-white/10 inline-flex items-center justify-center shrink-0"><svg class="ic" data-i="phone"></svg></span>
     <div class="leading-tight mr-auto">
-      <p class="text-[12px] text-white/60">빠른 상담 신청</p>
+      <p class="text-[12px] text-urgent-light font-semibold">로켓 복구 상담</p>
       <p class="text-[15px] font-medium mt-0.5">연락처를 남기시면 바로 전화드립니다</p>
     </div>
-    <input id="q-name" type="text" placeholder="성함" aria-label="성함" class="h-10 w-36 px-3 rounded-lg bg-white text-ink-900 text-[14px] focus:outline-none focus:ring-2 focus:ring-brand-soft">
-    <input id="q-phone" type="tel" placeholder="연락처 010-0000-0000" aria-label="연락처" class="h-10 w-48 px-3 rounded-lg bg-white text-ink-900 text-[14px] tnum focus:outline-none focus:ring-2 focus:ring-brand-soft">
+    <input id="q-name" type="text" placeholder="성함" aria-label="성함" class="h-10 w-36 px-3 rounded-lg bg-[#0E0E0D] border border-[rgba(255,255,255,0.16)] text-ink-900 text-[14px] focus:outline-none focus:ring-2 focus:ring-brand-soft">
+    <input id="q-phone" type="tel" placeholder="연락처 010-0000-0000" aria-label="연락처" class="h-10 w-48 px-3 rounded-lg bg-[#0E0E0D] border border-[rgba(255,255,255,0.16)] text-ink-900 text-[14px] tnum focus:outline-none focus:ring-2 focus:ring-brand-soft">
     <label class="flex items-center gap-2 text-[13px] text-white/80 whitespace-nowrap"><input id="q-agree" type="checkbox" class="w-4 h-4 accent-[#117C00]">개인정보 수집·이용 동의</label>
     <button type="submit" class="btn btn-primary btn-sm">상담 신청</button>
     <button type="button" id="quick-close" class="w-9 h-9 inline-flex items-center justify-center rounded-lg text-white/60 hover:text-white hover:bg-white/10 transition-colors" aria-label="빠른 상담 바 닫기"><svg class="ic" data-i="x"></svg></button>
@@ -749,15 +813,15 @@ tailwind.config = {
 </div>
 
 <!-- 하단 고정 버튼 (모바일) -->
-<nav class="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-white border-t hair px-3 py-2 grid grid-cols-3 gap-2" aria-label="빠른 연락">
-  <a href="tel:01037402602" class="btn btn-primary btn-sm h-11"><svg class="ic" data-i="phone"></svg>전화</a>
-  <a href="https://open.kakao.com/o/sY6w8nIf" target="_blank" rel="noopener noreferrer" class="btn btn-sm h-11 bg-ink-900 text-white"><svg class="ic" data-i="chat"></svg>카카오</a>
+<nav class="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-page/95 backdrop-blur border-t hair px-3 py-2 grid grid-cols-3 gap-2" aria-label="빠른 연락">
+  <a href="tel:01037402602" class="btn btn-urgent btn-sm h-11"><svg class="ic" data-i="phone"></svg>전화</a>
+  <a href="https://open.kakao.com/o/sY6w8nIf" target="_blank" rel="noopener noreferrer" class="btn btn-sm h-11 bg-[#F2F2EE] text-[#1A1A18]"><svg class="ic" data-i="chat"></svg>카카오</a>
   <a href="#consult" class="btn btn-line btn-sm h-11"><svg class="ic" data-i="file"></svg>상담신청</a>
 </nav>
 
 <!-- 모달: 특수청소 바름 홈페이지 이동 -->
 <div id="barm-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="barm-modal-title">
-  <div class="bg-white rounded-[20px] max-w-[420px] w-full p-7">
+  <div class="bg-surface border hair rounded-[20px] max-w-[420px] w-full p-7">
     <div class="flex items-start justify-between gap-4">
       <h3 id="barm-modal-title" class="text-[20px] font-semibold">특수청소 바름 홈페이지로 이동합니다</h3>
       <button type="button" onclick="closeModal('barm-modal')" class="-mr-2 -mt-1 w-9 h-9 inline-flex items-center justify-center rounded-lg text-ink-500 hover:bg-mist transition-colors" aria-label="닫기"><svg class="ic" data-i="x"></svg></button>
@@ -772,11 +836,11 @@ tailwind.config = {
 
 <!-- 모달: 상담 접수 완료 -->
 <div id="submit-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="submit-title">
-  <div class="bg-white rounded-[20px] max-w-[420px] w-full p-7">
-    <span class="w-11 h-11 rounded-full bg-brand-tint text-brand inline-flex items-center justify-center"><svg class="ic ic-20" data-i="check"></svg></span>
+  <div class="bg-surface border hair rounded-[20px] max-w-[420px] w-full p-7">
+    <span class="w-11 h-11 rounded-full bg-brand-tint text-leaf inline-flex items-center justify-center"><svg class="ic ic-20" data-i="check"></svg></span>
     <h3 id="submit-title" class="mt-5 text-[20px] font-semibold">상담 신청이 접수되었습니다</h3>
     <p class="mt-3 text-[15px] leading-[1.7] text-ink-700"><span id="submit-name" class="font-medium text-ink-900"></span>님의 <span id="submit-type" class="font-medium text-ink-900"></span> 상담을 받았습니다. 남겨주신 연락처(<span id="submit-phone" class="tnum"></span>)로 담당자가 곧 연락드립니다.</p>
-    <button type="button" onclick="closeModal('submit-modal')" class="btn btn-sm h-12 w-full mt-6 bg-ink-900 text-white hover:bg-[#2C2C29]">확인</button>
+    <button type="button" onclick="closeModal('submit-modal')" class="btn btn-sm h-12 w-full mt-6 bg-[#F2F2EE] text-[#1A1A18] hover:bg-white">확인</button>
   </div>
 </div>
 
@@ -802,7 +866,8 @@ const ICONS = {
   camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
   file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>',
   pause: '<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>',
-  play: '<polygon points="6 3 20 12 6 21 6 3"/>'
+  play: '<polygon points="6 3 20 12 6 21 6 3"/>',
+  rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>'
 };
 document.querySelectorAll('svg[data-i]').forEach(el => {
   el.setAttribute('viewBox', '0 0 24 24');
@@ -948,7 +1013,6 @@ document.getElementById('quick-form').addEventListener('submit', function (e) {
   this.reset();
 });
 </script>
-<!-- 임시 사이트 안내 (시안 미리보기 전용) -->
 <div role="note" style="position:fixed;left:12px;bottom:84px;z-index:60;padding:6px 12px;border-radius:999px;background:rgba(26,26,24,0.88);color:#fff;font-size:12px;line-height:1.4;pointer-events:none;">시안 미리보기 · 상담 신청은 전송되지 않습니다</div>
 </body>
 </html>
